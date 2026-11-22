@@ -297,6 +297,7 @@ Struct("intel_device_info",
                primitive in geometry shaders and by a control buffer.""")),
 
         Member("bool", "has_compute_engine", comment="Whether this platform has compute engine"),
+        Member("bool", "has_sampler", comment="Whether this platform has sampler support"),
 
         Member("bool", "needs_null_push_constant_tbimr_workaround",
                comment=dedent("""\

@@ -117,6 +117,7 @@ static const struct intel_device_info intel_device_info_gfx3 = {
    .num_thread_per_eu = 4,
    .grf_size = 32,
    .timestamp_frequency = 12500000,
+   .has_sampler = true,
 };
 
 static const struct intel_device_info intel_device_info_i965 = {
@@ -135,6 +136,7 @@ static const struct intel_device_info intel_device_info_i965 = {
    },
    .timestamp_frequency = 12500000,
    .simulator_id = -1,
+   .has_sampler = true,
 };
 
 static const struct intel_device_info intel_device_info_g4x = {
@@ -155,6 +157,7 @@ static const struct intel_device_info intel_device_info_g4x = {
    },
    .timestamp_frequency = 12500000,
    .simulator_id = -1,
+   .has_sampler = true,
 };
 
 static const struct intel_device_info intel_device_info_ilk = {
@@ -174,6 +177,7 @@ static const struct intel_device_info intel_device_info_ilk = {
    },
    .timestamp_frequency = 12500000,
    .simulator_id = -1,
+   .has_sampler = true,
 };
 
 static const struct intel_device_info intel_device_info_snb_gt1 = {
@@ -204,6 +208,7 @@ static const struct intel_device_info intel_device_info_snb_gt1 = {
    },
    .timestamp_frequency = 12500000,
    .simulator_id = -1,
+   .has_sampler = true,
 };
 
 static const struct intel_device_info intel_device_info_snb_gt2 = {
@@ -234,6 +239,7 @@ static const struct intel_device_info intel_device_info_snb_gt2 = {
    },
    .timestamp_frequency = 12500000,
    .simulator_id = -1,
+   .has_sampler = true,
 };
 
 #define GFX7_FEATURES                               \
@@ -244,7 +250,8 @@ static const struct intel_device_info intel_device_info_snb_gt2 = {
    .has_64bit_float = true,                         \
    .grf_size = 32,                                  \
    .timestamp_frequency = 12500000,                 \
-   .max_constant_urb_size_kb = 16
+   .max_constant_urb_size_kb = 16,                  \
+   .has_sampler = true
 
 static const struct intel_device_info intel_device_info_ivb_gt1 = {
    GFX7_FEATURES, .platform = INTEL_PLATFORM_IVB, .gt = 1,
@@ -451,7 +458,8 @@ static const struct intel_device_info intel_device_info_hsw_gt3 = {
    .num_thread_per_eu = 7,                          \
    .grf_size = 32,                                  \
    .timestamp_frequency = 12500000,                 \
-   .max_constant_urb_size_kb = 32
+   .max_constant_urb_size_kb = 32,                  \
+   .has_sampler = true
 
 #define GFX8_MAX_THREADS                            \
    .max_vs_threads = 504,                           \
