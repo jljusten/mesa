@@ -1868,6 +1868,10 @@ intel_device_info_init_common(int pci_id, bool building,
                                           (256 * 1024) : (2 * 1024 * 1024);
    intel_device_info_update_cs_workgroup_threads(devinfo);
 
+   process_intel_debug_variable();
+   if (unlikely(INTEL_DEBUG(DEBUG_NO_SAMPLER)))
+      devinfo->has_sampler = false;
+
    return true;
 }
 

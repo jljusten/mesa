@@ -624,6 +624,8 @@ Intel driver environment variables
       PIPE_CONTROL
    ``no-jay``
       disable the Jay compiler and fall back to the older brw compiler
+   ``no-sampler``
+      disable usage of the sampler (also disables OpenGL & Vulkan)
    ``optimizer``
       dump shader assembly to files at each optimization pass and
       iteration that make progress (Gfx < 9)
