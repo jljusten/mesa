@@ -6153,6 +6153,7 @@ brw_from_nir_emit_texture(nir_to_brw_state &ntb,
           nir_tex_instr_src_index(instr, nir_tex_src_comparator) == -1);
 
    const intel_device_info *devinfo = ntb.devinfo;
+   assert(devinfo->has_sampler);
    const brw_builder &bld = ntb.bld;
 
    brw_reg srcs[TEX_LOGICAL_NUM_SRCS];

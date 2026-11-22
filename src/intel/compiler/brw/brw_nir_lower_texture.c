@@ -536,6 +536,9 @@ brw_nir_texture_backend_opcode(nir_shader *shader,
 static bool
 brw_nir_lower_mcs_fetch_instr(nir_builder *b, nir_tex_instr *tex, void *cb_data)
 {
+   const struct intel_device_info *devinfo = cb_data;
+   assert(devinfo->has_sampler);
+
    switch (tex->op) {
    case nir_texop_txf_ms:
    case nir_texop_samples_identical:
@@ -550,7 +553,6 @@ brw_nir_lower_mcs_fetch_instr(nir_builder *b, nir_tex_instr *tex, void *cb_data)
    if (nir_tex_instr_src_index(tex, nir_tex_src_ms_mcs_intel) != -1)
       return false;
 
-   const struct intel_device_info *devinfo = cb_data;
    const bool needs_16bit_txf_ms_payload = devinfo->verx10 >= 125;
 
    b->cursor = nir_before_instr(&tex->instr);

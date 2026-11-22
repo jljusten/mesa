@@ -6273,6 +6273,7 @@ fs_nir_emit_texture(nir_to_elk_state &ntb,
                     nir_tex_instr *instr)
 {
    const intel_device_info *devinfo = ntb.devinfo;
+   assert(devinfo->has_sampler);
    const fs_builder &bld = ntb.bld;
    elk_fs_visitor &s = ntb.s;
 
