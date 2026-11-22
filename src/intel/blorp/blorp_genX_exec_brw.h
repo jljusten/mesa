@@ -2488,6 +2488,8 @@ blorp_exec_compute(struct blorp_batch *batch, const struct blorp_params *params)
 #endif
          },
       };
+      assert(devinfo->has_sampler ||
+             body.InterfaceDescriptor.SamplerCount == 0);
 
       assert(params->cs_info->cs.push.per_thread.regs == 0);
       blorp_emit(batch, GENX(COMPUTE_WALKER), cw) {
@@ -2551,6 +2553,7 @@ blorp_exec_compute(struct blorp_batch *batch, const struct blorp_params *params)
          .CrossThreadConstantDataReadLength =
          params->cs_info->cs.push.cross_thread.regs,
       };
+      assert(devinfo->has_sampler || idd.SamplerCount == 0);
 
       uint32_t idd_offset;
       uint32_t size = GENX(INTERFACE_DESCRIPTOR_DATA_length) * sizeof(uint32_t);

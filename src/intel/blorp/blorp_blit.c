@@ -310,6 +310,9 @@ blorp_create_nir_tex_instr(nir_builder *b, struct blorp_builder *bb,
                            nir_alu_type dst_type,
                            enum blorp_binding binding)
 {
+   const struct intel_device_info *devinfo = bb->blorp->isl_dev->info;
+   assert(devinfo->has_sampler);
+
    /* Add 3 sources for : coord, texture & sampler */
    nir_tex_instr *tex = nir_tex_instr_create(
       b->shader, (src.src.ssa != NULL ? 1 : 0) + 3);

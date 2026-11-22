@@ -47,6 +47,8 @@ static inline nir_def *
 blorp_nir_txf_ms_mcs(nir_builder *b, nir_def *xy_pos, nir_def *layer,
                      const struct intel_device_info *devinfo)
 {
+   assert(devinfo->has_sampler);
+
    nir_tex_instr *tex = nir_tex_instr_create(b->shader, 1);
    tex->op = nir_texop_txf_ms_mcs_intel;
    tex->sampler_dim = GLSL_SAMPLER_DIM_MS;
