@@ -5580,6 +5580,7 @@ iris_store_cs_state(const struct iris_screen *screen,
 #endif
       desc.BindingTableEntryCount = MIN2(encode_surface_count(screen, shader), 31);
       desc.SamplerCount = encode_sampler_count(screen, shader);
+      assert(screen->devinfo->has_sampler || desc.SamplerCount == 0);
       /* TODO: Check if we are missing workarounds and enable mid-thread
        * preemption.
        *
