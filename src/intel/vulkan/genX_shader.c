@@ -1135,6 +1135,9 @@ emit_cs_shader(struct anv_batch *batch,
       anv_compute_walk_order(device->physical->drirc.perf.force_preferred_walk_order,
                              bin->info.cs.walk_order);
 
+   assert(devinfo->has_sampler ||
+          get_sampler_count(device, shader) == 0);
+
    if (GFX_VERx10 >= 350 && device->physical->uses_efficient_64bit) {
 #if GFX_VERx10 >= 350
       uint8_t pixel_async_compute_thread_limit;
@@ -1242,6 +1245,8 @@ emit_cs_shader(struct anv_batch *batch,
          .EmitInlineParameter            = shader->bind_map.inline_dwords_count > 0,
       };
 
+      assert(devinfo->has_sampler ||
+             walker.InterfaceDescriptor.SamplerCount == 0);
       assert(ARRAY_SIZE(shader->cs.gfx125.compute_walker_body) >=
              GENX(COMPUTE_WALKER_BODY_length));
       GENX(COMPUTE_WALKER_BODY_pack)(NULL,
@@ -1331,6 +1336,10 @@ genX(write_cs_descriptor)(struct anv_dgc_cs_descriptor *desc,
    desc->right_mask = dispatch.right_mask;
    desc->threads = dispatch.threads;
    desc->simd_size = dispatch.simd_size;
+
+   const struct intel_device_info *devinfo = device->info;
+   assert(devinfo->has_sampler ||
+          get_sampler_count(device, shader) == 0);
 
 #if GFX_VERx10 >= 125
    if (GFX_VERx10 >= 350 && device->physical->uses_efficient_64bit) {
