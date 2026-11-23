@@ -3028,6 +3028,10 @@ anv_physical_device_try_create(struct vk_instance *vk_instance,
       /* Silently fail here, hasvk should pick up this device. */
       result = VK_ERROR_INCOMPATIBLE_DRIVER;
       goto fail_fd;
+   } else if (devinfo.has_sampler) {
+      /* We can't support Vulkan without sampler support */
+      result = VK_ERROR_INCOMPATIBLE_DRIVER;
+      goto fail_fd;
    } else if (devinfo.probe_forced) {
       /* If INTEL_FORCE_PROBE was used, then the user has opted-in for
        * unsupported device support. No need to print a warning message.
