@@ -978,6 +978,15 @@ st_screen_destroy(struct pipe_frontend_screen *fscreen)
 }
 
 
+static bool
+st_api_gl_min_cap_checks(struct pipe_screen *screen)
+{
+   if (screen->shader_caps->max_texture_samplers == 0)
+      return false;
+   return true;
+}
+
+
 /**
  * Create a rendering context.
  */
@@ -1029,6 +1038,12 @@ st_api_create_context(struct pipe_frontend_screen *fscreen,
                                           attribs->context_flags);
    if (!pipe) {
       *error = ST_CONTEXT_ERROR_NO_MEMORY;
+      return NULL;
+   }
+
+   if (!st_api_gl_min_cap_checks(fscreen->screen)) {
+      *error = ST_CONTEXT_ERROR_BAD_VERSION;
+      pipe->destroy(pipe);
       return NULL;
    }
 
