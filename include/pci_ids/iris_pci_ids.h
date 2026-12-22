@@ -310,6 +310,7 @@ CHIPSET(0xd742, nvl_u_h, "NVL-H", "Intel(R) Graphics")
 CHIPSET(0xd743, nvl_s_hx_ul, "NVL-HX", "Intel(R) Graphics")
 CHIPSET(0xd745, nvl_s_hx_ul, "NVL-HX", "Intel(R) Graphics")
 
+CHIPSET(0xd74f, nvl_p, "NVL-P", "Intel(R) Graphics")
 CHIPSET(0xd750, nvl_p, "NVL-P", "Intel(R) Graphics")
 CHIPSET(0xd751, nvl_p, "NVL-P", "Intel(R) Graphics")
 CHIPSET(0xd752, nvl_p, "NVL-P", "Intel(R) Graphics")
